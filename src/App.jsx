@@ -1,11 +1,10 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import ProductsSection from "./components/ProductsSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import CartPanel from "./components/CartPanel";
-import { useProducts } from "./hooks/useProducts";
 import { useCart } from "./context/CartContext";
 import {
   buildCheckoutMessage,
@@ -13,7 +12,6 @@ import {
 } from "./utils/whatsapp";
 
 export default function App() {
-  const { products, isLoading, error } = useProducts();
   const {
     cartItems,
     totalItems,
@@ -26,6 +24,12 @@ export default function App() {
   } = useCart();
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const handleAddToCart = useCallback(
+    (product) => {
+      addItem(product);
+    },
+    [addItem]
+  );
 
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "";
 
@@ -52,12 +56,7 @@ export default function App() {
 
       <main>
         <Hero />
-        <ProductsSection
-          products={products}
-          isLoading={isLoading}
-          error={error}
-          onAddToCart={addItem}
-        />
+        <ProductsSection onAddToCart={handleAddToCart} />
         <AboutSection />
         <ContactSection whatsappNumber={whatsappNumber} />
       </main>

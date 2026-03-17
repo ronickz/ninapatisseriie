@@ -1,11 +1,17 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState
+} from "react";
 
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
   const [itemsById, setItemsById] = useState({});
 
-  const addItem = (product) => {
+  const addItem = useCallback((product) => {
     setItemsById((prev) => {
       const existing = prev[product.id];
 
@@ -27,9 +33,9 @@ export function CartProvider({ children }) {
         }
       };
     });
-  };
+  }, []);
 
-  const increaseQty = (id) => {
+  const increaseQty = useCallback((id) => {
     setItemsById((prev) => {
       const item = prev[id];
 
@@ -45,9 +51,9 @@ export function CartProvider({ children }) {
         }
       };
     });
-  };
+  }, []);
 
-  const decreaseQty = (id) => {
+  const decreaseQty = useCallback((id) => {
     setItemsById((prev) => {
       const item = prev[id];
 
@@ -69,9 +75,9 @@ export function CartProvider({ children }) {
         }
       };
     });
-  };
+  }, []);
 
-  const removeItem = (id) => {
+  const removeItem = useCallback((id) => {
     setItemsById((prev) => {
       if (!prev[id]) {
         return prev;
@@ -81,11 +87,11 @@ export function CartProvider({ children }) {
       delete next[id];
       return next;
     });
-  };
+  }, []);
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setItemsById({});
-  };
+  }, []);
 
   const cartItems = useMemo(() => Object.values(itemsById), [itemsById]);
 
@@ -103,16 +109,28 @@ export function CartProvider({ children }) {
     [cartItems]
   );
 
-  const value = {
-    addItem,
-    increaseQty,
-    decreaseQty,
-    removeItem,
-    clearCart,
-    cartItems,
-    totalItems,
-    totalAmount
-  };
+  const value = useMemo(
+    () => ({
+      addItem,
+      increaseQty,
+      decreaseQty,
+      removeItem,
+      clearCart,
+      cartItems,
+      totalItems,
+      totalAmount
+    }),
+    [
+      addItem,
+      increaseQty,
+      decreaseQty,
+      removeItem,
+      clearCart,
+      cartItems,
+      totalItems,
+      totalAmount
+    ]
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

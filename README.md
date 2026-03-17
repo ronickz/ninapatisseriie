@@ -4,7 +4,7 @@ Landing en React + Vite para vender combos dulces y salados con:
 
 - Header con menu: Inicio, Productos, Nosotros, Contacto
 - Hero principal con imagen de comida
-- Productos cargados desde Google Sheets
+- Productos cargados desde Google Sheets con paginacion por servidor
 - Carrito con cantidades
 - Checkout a WhatsApp con mensaje prearmado
 
@@ -20,10 +20,10 @@ VITE_GOOGLE_SHEET_ID=...
 VITE_GOOGLE_SHEET_GID=...
 ```
 
-Opcional: en vez de `ID/GID`, puedes usar una URL CSV directa:
+Opcional: en vez de `ID/GID`, puedes usar URL directa del endpoint `gviz/tq`:
 
 ```env
-VITE_GOOGLE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/.../export?format=csv&gid=...
+VITE_GOOGLE_SHEET_GVIZ_URL=https://docs.google.com/spreadsheets/d/.../gviz/tq
 ```
 
 ## 2) Formato del spreadsheet
@@ -38,7 +38,7 @@ La primera fila del sheet debe tener estos encabezados exactos:
 ## 3) Requisitos de Google Sheets
 
 - El archivo debe estar publicado o compartido para lectura publica.
-- El frontend usa endpoint `gviz` para mayor compatibilidad con Sheets.
+- El frontend usa endpoint `gviz` con `limit/offset`, por eso solo baja la pagina actual.
 
 ## 4) Ejecutar proyecto
 

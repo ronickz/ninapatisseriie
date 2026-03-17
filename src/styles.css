@@ -236,6 +236,13 @@ img {
   padding: 2rem 0 3.6rem;
 }
 
+.products-section,
+.about-section,
+.contact-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
 .section-heading {
   margin-bottom: 1.8rem;
 }
@@ -334,6 +341,7 @@ img {
   grid-area: image;
   width: 84px;
   height: 84px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 14px;
 }

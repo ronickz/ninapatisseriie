@@ -19,6 +19,8 @@ export default function ProductListItem({ product, onAdd }) {
         src={product.image}
         alt={product.name}
         className="product-list-image"
+        loading="lazy"
+        decoding="async"
       />
 
       <div className="product-list-copy">

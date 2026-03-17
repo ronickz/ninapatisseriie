@@ -36,7 +36,7 @@ export default function CartPanel({
             <ul className="cart-list">
               {items.map((item) => (
                 <li key={item.id} className="cart-item">
-                  <img src={item.image} alt={item.name} />
+                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                   <div>
                     <h4>{item.name}</h4>
                     <p>{formatCurrency(item.price)}</p>
