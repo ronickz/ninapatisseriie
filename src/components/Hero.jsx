@@ -1,8 +1,5 @@
-const HERO_IMAGE = "https://images.unsplash.com/photo-1504674900247-0877df9cc836";
-
-function getHeroImageByWidth(width) {
-  return `${HERO_IMAGE}?auto=format&fit=crop&w=${width}&q=80`;
-}
+const HERO_IMAGE =
+  "https://drive.google.com/uc?export=view&id=1O9uuFP6PHwHiAx702cPfeSRR010WDwkK";
 
 export default function Hero() {
   return (
@@ -23,11 +20,7 @@ export default function Hero() {
 
         <div className="hero-visual fade-in-delay">
           <img
-            src={getHeroImageByWidth(1100)}
-            srcSet={`${getHeroImageByWidth(640)} 640w, ${getHeroImageByWidth(
-              960
-            )} 960w, ${getHeroImageByWidth(1400)} 1400w`}
-            sizes="(max-width: 640px) 94vw, (max-width: 960px) 92vw, 50vw"
+            src={HERO_IMAGE}
             alt="Mesa con variedad de comida dulce y salada"
             loading="eager"
             fetchPriority="high"
