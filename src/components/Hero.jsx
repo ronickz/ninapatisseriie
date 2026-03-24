@@ -1,5 +1,5 @@
 const HERO_IMAGE =
-  "https://drive.google.com/uc?export=view&id=1O9uuFP6PHwHiAx702cPfeSRR010WDwkK";
+  "https://lh3.googleusercontent.com/d/1O9uuFP6PHwHiAx702cPfeSRR010WDwkK=w1600";
 
 export default function Hero() {
   return (
